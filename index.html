@@ -1075,6 +1075,7 @@ body.fullscreen-fallback{display:block;overflow:hidden}
 .welcome-tile-wrap{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;border:1px solid #5b7083;border-radius:22px;background:linear-gradient(145deg,#263b4dba,#15253496);overflow:hidden}.welcome-tile-wrap>.welcome-tile{flex:1;width:100%;border:0;background:transparent;box-shadow:none;padding-bottom:8px!important;border-radius:0}.welcome-tile-wrap>.welcome-tile:hover{transform:none;background:#ffffff0b;box-shadow:none}.welcome-tile-wrap>.welcome-source{position:relative;display:block;padding:8px clamp(16px,1.7vw,30px) 16px;margin-top:0;text-decoration:underline;text-underline-offset:3px;color:#b8c9d6;flex-shrink:0}.welcome-tile-wrap>.welcome-source:hover{color:#fff}.welcome-tile-wrap>.welcome-source:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 .header-actions{gap:clamp(8px,1.4vw,27px)}
 @media(max-width:520px){.header-actions .fullscreen-button{width:36px;height:36px}.header-actions .fullscreen-button svg{width:18px;height:18px}}
+.foot a.source-credit{font-weight:750!important;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.foot a.source-credit:hover{color:#fff}.foot a.source-credit:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -1098,7 +1099,7 @@ body.fullscreen-fallback{display:block;overflow:hidden}
   <section class="meter" aria-label="Baromètre horizontal"><div class="meter-top"><b id="meterHeading">LE VIOLENTOMÈTRE <span style="color:#88a0b3">· 24 REPÈRES</span></b><span id="meterStatus"></span></div><div class="scale blind" id="scale"></div><div class="scale-labels" id="scaleLabels"><span>RELATION SAINE · PROFITE</span><span>VIGILANCE · DIS STOP !</span><span>DANGER · DEMANDE DE L’AIDE</span></div></section>
   <div class="feedback idle" id="feedback" aria-live="polite"><div class="text"><div class="situation-title" id="situationTitle"></div><div class="feedback-title" id="feedbackTitle"></div><div class="official" id="official"></div></div><div class="comparison" id="comparison" hidden></div></div>
  </main>
- <footer class="foot"><div class="dots" id="dots" aria-label="Progression des 24 situations"></div><div class="help"><div class="source-credit" id="sourceCredit"></div><div id="helpLine">Besoin d’aide : <strong>3919</strong> · Urgence : <strong>17 / 112</strong></div></div></footer>
+ <footer class="foot"><div class="dots" id="dots" aria-label="Progression des 24 situations"></div><div class="help"><a class="source-credit" id="sourceCredit" target="_blank" rel="noopener noreferrer"></a><div id="helpLine">Besoin d’aide : <strong>3919</strong> · Urgence : <strong>17 / 112</strong></div></div></footer>
  <div class="restart-overlay" id="restartOverlay" hidden><div class="restart-panel" role="dialog" aria-modal="true" aria-labelledby="restartHeading"><h2 id="restartHeading">Veux-tu recommencer ?</h2><p>Les cartes déjà explorées ne seront plus conservées.</p><div class="restart-actions"><button id="restartCancel" type="button">ANNULER</button><button id="restartConfirm" type="button">RECOMMENCER</button></div></div></div>
 </div>
 <script>
@@ -1135,6 +1136,7 @@ function selectBarometer(key){
  zones.forEach((z,i)=>z.querySelector('b').textContent=d.zones[i]);
  $('sourceCredit').textContent='Source : '+({violent:'Centre Hubertine Auclert',egal:'Maison de l’Égalité de Rochefort',harc:'France Victimes 41',valid:'Les Dévalideuses'}[key]);
  $('sourceCredit').title=$('sourceCredit').textContent;
+ $('sourceCredit').href=document.querySelector('[data-launch="'+key+'"]').closest('.welcome-tile-wrap').querySelector('.welcome-source').href;
  $('helpLine').innerHTML=d.help;
  $('dots').style.gridTemplateColumns=`repeat(${total()},1fr)`;
  $('scale').style.gridTemplateColumns=`repeat(${total()},minmax(0,1fr))`;
