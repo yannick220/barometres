@@ -1073,6 +1073,8 @@ body.fullscreen-fallback{display:block;overflow:hidden}
 @media(max-width:520px){.welcome-grid{grid-template-columns:1fr}.welcome-tile{min-height:150px}}
 .welcome-source{display:block;margin-top:auto;padding-top:8px;font-size:clamp(10px,.8vw,14px);line-height:1.35;color:#b8c9d6;font-weight:500;overflow-wrap:anywhere;text-align:left}
 .welcome-tile-wrap{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;border:1px solid #5b7083;border-radius:22px;background:linear-gradient(145deg,#263b4dba,#15253496);overflow:hidden}.welcome-tile-wrap>.welcome-tile{flex:1;width:100%;border:0;background:transparent;box-shadow:none;padding-bottom:8px!important;border-radius:0}.welcome-tile-wrap>.welcome-tile:hover{transform:none;background:#ffffff0b;box-shadow:none}.welcome-tile-wrap>.welcome-source{position:relative;display:block;padding:8px clamp(16px,1.7vw,30px) 16px;margin-top:0;text-decoration:underline;text-underline-offset:3px;color:#b8c9d6;flex-shrink:0}.welcome-tile-wrap>.welcome-source:hover{color:#fff}.welcome-tile-wrap>.welcome-source:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.header-actions{gap:clamp(8px,1.4vw,27px)}
+@media(max-width:520px){.header-actions .fullscreen-button{width:36px;height:36px}.header-actions .fullscreen-button svg{width:18px;height:18px}}
 </style>
 </head>
 <body>
@@ -1088,7 +1090,7 @@ body.fullscreen-fallback{display:block;overflow:hidden}
  </div>
  <div class="welcome-bottom"><span>UN SUPPORT COLLECTIF DE RÉFLEXION</span><span>CONÇU POUR ÉCHANGER, PAS POUR JUGER</span></div>
 </section>
- <header class="top"><div class="identity"><button class="home-button" id="homeButton" aria-label="Retour à l’accueil" title="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button><div class="title" id="appTitle">LE VIOLENTOMÈTRE</div></div><div class="header-actions"><button class="export-button" id="export" title="Voir les cartes déjà jouées" aria-label="Voir les cartes déjà jouées"><svg class="review-eye" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="eye-shimmer-mask"><path d="M2.3 12s3.5-6.5 9.7-6.5 9.7 6.5 9.7 6.5-3.5 6.5-9.7 6.5S2.3 12 2.3 12Z"/></clipPath><linearGradient id="eye-shimmer-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9bdbff" stop-opacity="0"/><stop offset=".5" stop-color="#b5e8ff" stop-opacity=".85"/><stop offset="1" stop-color="#9bdbff" stop-opacity="0"/></linearGradient></defs><g class="eye-inner-light" clip-path="url(#eye-shimmer-mask)"><rect x="-14" y="4" width="16" height="16" fill="url(#eye-shimmer-fill)" stroke="none"/></g><path d="M2.3 12s3.5-6.5 9.7-6.5 9.7 6.5 9.7 6.5-3.5 6.5-9.7 6.5S2.3 12 2.3 12Z"/><circle cx="12" cy="12" r="3.15"/></svg></button><button class="reset" id="reset" title="Recommencer" aria-label="Recommencer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.6 6.4"/><path d="M3 4v7h7"/></svg></button></div></header>
+ <header class="top"><div class="identity"><button class="home-button" id="homeButton" aria-label="Retour à l’accueil" title="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button><div class="title" id="appTitle">LE VIOLENTOMÈTRE</div></div><div class="header-actions"><button class="export-button" id="export" title="Voir les cartes déjà jouées" aria-label="Voir les cartes déjà jouées"><svg class="review-eye" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="eye-shimmer-mask"><path d="M2.3 12s3.5-6.5 9.7-6.5 9.7 6.5 9.7 6.5-3.5 6.5-9.7 6.5S2.3 12 2.3 12Z"/></clipPath><linearGradient id="eye-shimmer-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9bdbff" stop-opacity="0"/><stop offset=".5" stop-color="#b5e8ff" stop-opacity=".85"/><stop offset="1" stop-color="#9bdbff" stop-opacity="0"/></linearGradient></defs><g class="eye-inner-light" clip-path="url(#eye-shimmer-mask)"><rect x="-14" y="4" width="16" height="16" fill="url(#eye-shimmer-fill)" stroke="none"/></g><path d="M2.3 12s3.5-6.5 9.7-6.5 9.7 6.5 9.7 6.5-3.5 6.5-9.7 6.5S2.3 12 2.3 12Z"/><circle cx="12" cy="12" r="3.15"/></svg></button><button class="reset" id="reset" title="Recommencer" aria-label="Recommencer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.6 6.4"/><path d="M3 4v7h7"/></svg></button><button class="fullscreen-button" id="fullscreenGame" type="button" title="Passer en plein écran" aria-label="Passer en plein écran" aria-pressed="false"><svg class="enter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg><svg class="exit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg></button></div></header>
  <main class="content">
   <div class="game"><div class="review-filter-area"><div class="review-filters" id="reviewFilters" role="group" aria-label="Filtrer les situations explorées"></div></div><div class="card-column"><div class="counter">SITUATION <strong id="num">01</strong> / <span id="situationTotal">24</span></div><div class="card-holder"><div class="card" id="card" tabindex="0" role="group" aria-label="Situation à classer" draggable="true"><div class="tag" id="cardTag">DANS UNE RELATION AMOUREUSE…</div><div class="statement" id="statement"></div><div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 4 4 8l4 4M16 4l4 4-4 4M4 8h16M8 20l-4-4 4-4M16 20l4-4-4-4M4 16h16"/></svg> GLISSER LA CARTE</div></div><button class="next-card deck-draw" id="next" hidden aria-label="Retourner la carte suivante"><span class="deck-rotator"><span class="deck-side deck-back" aria-hidden="true"><span class="first-draw-label">TIRE UNE CARTE</span></span><span class="deck-side deck-front"><span class="flip-tag" id="flipTag">DANS UNE RELATION AMOUREUSE…</span><span class="flip-statement" id="flipStatement"></span><span class="flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 4 4 8l4 4M16 4l4 4-4 4M4 8h16M8 20l-4-4 4-4M16 20l4-4-4-4M4 16h16"/></svg> GLISSER LA CARTE</span></span></span></button><div class="finish-invite" id="finishInvite" role="status">Ça y est, tu as retourné et classé la dernière carte.<br>Découvre le baromètre complet en cliquant sur l’œil.</div></div></div>
    <div class="zones" id="zones"><button class="zone" data-zone="green"><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.1 5.1 0 0 0-7.2 0L12 7.2l-1.6-1.6a5.1 5.1 0 0 0-7.2 7.2L12 21l8.8-8.2a5.1 5.1 0 0 0 0-7.2Z"/></svg></span><b>RESPECT</b></button><button class="zone" data-zone="yellow"><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.5a2 2 0 0 1 3.4 0l8.1 14a2 2 0 0 1-1.7 3H3.9a2 2 0 0 1-1.7-3z"/><path d="M12 9v5"/><circle cx="12" cy="17.4" r=".85" fill="currentColor" stroke="none"/></svg></span><b>VIGILANCE</b></button><button class="zone" data-zone="red"><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 2.5h7.2l5.9 5.9v7.2l-5.9 5.9H8.4l-5.9-5.9V8.4z"/><path d="M12 7v7"/><circle cx="12" cy="17.2" r=".85" fill="currentColor" stroke="none"/></svg></span><b>DANGER</b></button></div>
@@ -1435,16 +1437,18 @@ resetOverlay.addEventListener('keydown',event=>{
  }
 });
 // Bouton plein écran : API navigateur, ou agrandissement dans la fenêtre en secours.
-const fullscreenButton=$('fullscreen');
+const fullscreenButtons=[$('fullscreen'),$('fullscreenGame')];
 const stageForFullscreen=$('stage');
 let fallbackFullscreen=false;
 function fullscreenElement(){return document.fullscreenElement || document.webkitFullscreenElement || null;}
 function syncFullscreenButton(){
  const active=Boolean(fullscreenElement()) || fallbackFullscreen;
+ fullscreenButtons.forEach(fullscreenButton=>{
  fullscreenButton.classList.toggle('is-fullscreen',active);
  fullscreenButton.setAttribute('aria-pressed',String(active));
  fullscreenButton.setAttribute('aria-label',active?'Quitter le plein écran':'Passer en plein écran');
  fullscreenButton.title=active?'Quitter le plein écran':'Passer en plein écran';
+ });
 }
 function setFallbackFullscreen(enabled){
  fallbackFullscreen=enabled;
@@ -1452,7 +1456,7 @@ function setFallbackFullscreen(enabled){
  stageForFullscreen.classList.toggle('fullscreen-fallback-stage',enabled);
  syncFullscreenButton();
 }
-fullscreenButton.addEventListener('click',()=>{
+fullscreenButtons.forEach(fullscreenButton=>fullscreenButton.addEventListener('click',()=>{
  if(fallbackFullscreen){setFallbackFullscreen(false);return;}
  if(fullscreenElement()){
   try{
@@ -1467,7 +1471,7 @@ fullscreenButton.addEventListener('click',()=>{
  try{
   Promise.resolve(request.call(stageForFullscreen)).then(syncFullscreenButton).catch(()=>setFallbackFullscreen(true));
  }catch(e){setFallbackFullscreen(true);}
-});
+}));
 document.addEventListener('fullscreenchange',syncFullscreenButton);
 document.addEventListener('webkitfullscreenchange',syncFullscreenButton);
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && fallbackFullscreen)setFallbackFullscreen(false);});
