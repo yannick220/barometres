@@ -64,6 +64,6 @@
  .plus{flex:0 0 84px;flex-direction:row}.plus b{max-width:none;font-size:19px}
  .tuile:has(.coin) .cad{top:66px}.tuile:has(.coin){flex-basis:190px}
  .cols{display:block;overflow-y:auto;scrollbar-width:none;margin:0 calc(var(--m)*-1);padding:0 var(--m) 40px}.cols>div{overflow:visible;padding-bottom:12px}
- .atel .jouer{width:46px;height:46px;padding:0;justify-content:center;font-size:0}.atel .jouer .ic{width:21px;height:21px}.reg p{font-size:12px}.re u{width:8px;margin-left:-5px;box-shadow:0 0 0 3px var(--card)}
+ .atel .jouer{width:46px;height:46px;padding:0;justify-content:center;font-size:0;border-radius:50%}.atel .jouer .ic{width:21px;height:21px}.reg p{font-size:12px}.re u{width:8px;margin-left:-5px;box-shadow:0 0 0 3px var(--card)}
  .re{gap:2px}.re i{border-radius:5px;font-size:9px}
 }
