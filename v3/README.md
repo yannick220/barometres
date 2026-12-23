@@ -4,7 +4,7 @@ Tirer une carte, la lancer dans une zone, voir où elle se place sur le baromèt
 
 - `core.css`, `core.js` : moteur commun avec alca et itok (ressorts, panneaux, thèmes, sons)
 - `app.css`, `app.js` : accueil, jeu, consultation
-- `atelier.css`, `atelier.js` : créer un baromètre, demander les explications à ChatGPT, proposer un baromètre, contact
+- `atelier.css`, `atelier.js` : créer un baromètre (une carte à écrire, puis à glisser dans sa zone), proposer un baromètre, contact
 - `donnees.js` : les trois baromètres de référence
 - `publics.json` : baromètres proposés à tout le monde sur l'accueil. À compléter après accord des ayants droit
 - `pdf/` : PDF.js, licence Apache 2.0

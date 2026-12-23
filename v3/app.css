@@ -105,7 +105,7 @@
 .bl{position:absolute;left:4px;right:4px;top:max(8px,calc(.9*var(--u)));display:flex;justify-content:space-between;font-size:clamp(12.5px,calc(1.1*var(--u)),24px);font-weight:700;color:var(--mute);transition:opacity .25s}
 .baro.vif .bl{opacity:0}
 .ech{position:relative;display:flex;align-items:flex-end;gap:max(2px,calc(.35*var(--u)));height:max(44px,calc(5*var(--u)));touch-action:none}
-.ech>i{flex:1 1 0;min-width:0;height:64%;border-radius:calc(1.1*var(--u));background:var(--track);font-style:normal;font-weight:900;font-size:clamp(9px,calc(1.35*var(--u)),30px);letter-spacing:-.04em;display:grid;place-items:center;color:transparent;transition:background-color .3s,color .2s,opacity .3s;animation:souffle 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.17s)}
+.ech>i{flex:1 1 0;min-width:0;height:64%;border-radius:calc(1.5*var(--u));background:var(--track);font-style:normal;font-weight:900;font-size:clamp(9px,calc(1.35*var(--u)),30px);letter-spacing:-.04em;display:grid;place-items:center;color:transparent;transition:background-color .3s,color .2s,opacity .3s;animation:souffle 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.17s)}
 @keyframes souffle{50%{transform:translateY(-6%)}}
 .baro.vif .ech>i,.revue .ech>i{animation:none}
 .ech>i[data-c=vert]{background:var(--vert)}.ech>i[data-c=jaune]{background:var(--jaune)}.ech>i[data-c=rouge]{background:var(--rouge)}

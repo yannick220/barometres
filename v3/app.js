@@ -237,5 +237,5 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{ajuste
 addEventListener('load',async()=>{await Promise.race([document.fonts.load('900 76px MA'),K.wait(700)]).catch(()=>{});
   await K.splash('baromètres',{pre:CAD,delay:260,time:1500,init(s){const a=aiguille($('.cad',s),-88);from($('.cad',s),{transform:'scale(.3)'},{ease:K.POP});setTimeout(()=>a.to(80,{k:60,z:.5}),120);setTimeout(()=>a.to(0,{k:110,z:.24}),620)}});accueil();window.ATELIER.recevoir()});
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.BAROJEU={HEX,nuancier,teinte,accueil,ajuste,lancer:k=>{accueil(false);setTimeout(()=>{const t=$(`.tuile[data-k=${k}]`);t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});$('.go',t).click()},30)},quitter(){clearInterval(vie);regard=null;S=null},outils,brancher,ZS,ZN0,get S(){return S},tirer,classer:i=>classer(S.Z[i]),revue,montrer};
+window.BAROJEU={droit,HEX,nuancier,teinte,accueil,ajuste,lancer:k=>{accueil(false);setTimeout(()=>{const t=$(`.tuile[data-k=${k}]`);t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});$('.go',t).click()},30)},quitter(){clearInterval(vie);regard=null;S=null},outils,brancher,ZS,ZN0,get S(){return S},tirer,classer:i=>classer(S.Z[i]),revue,montrer};
 })();
