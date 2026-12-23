@@ -9,15 +9,15 @@ const ZN0={vert:'Respect',jaune:'Vigilance',rouge:'Danger'};let ZN=ZN0;const ZS=
 /* neutre par défaut ; la couleur choisie est gardée sur l'appareil */
 const HEX=/^#[0-9a-f]{6}$/i,teintes=(o=>{for(const k in o)if(!HEX.test(o[k]))delete o[k];return o})(K.store.get('couleurs',{})||{});
 const rvb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lum=h=>{const[a,b,c]=rvb(h).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a+.7152*b+.0722*c};
-/* texte blanc ou encre sur la couleur, selon ce qui se lit */
-const sur=c=>!c||1.05/(lum(c)+.05)>=4.5?'#fff':'#17181C';
-const NUA=[['Rouge','#FF8A80','#F5333F','#C4161C','#7F0D12'],['Orange','#FFB273','#FF7A1A','#D4560A','#8A3600'],['Jaune','#FFE680','#FFCE1F','#D9A300','#8A6500'],['Vert','#8FE3A5','#22B455','#0B8040','#07502A'],['Cyan','#8DE7EE','#14BFD0','#08869A','#06525F'],['Bleu','#93BDFF','#2E74F5','#1749B8','#0E2C73'],['Violet','#C2A8FF','#8145F2','#5B22BF','#371377'],['Rose','#FFA8D6','#F542A4','#C01476','#760A47'],['Framboise','#FF9CB0','#EE1F5A','#B30D3F','#6E0827']],TON=['clair','vif','soutenu','profond'];
+/* le texte reste blanc : une couleur trop claire, choisie avec l'ancien nuancier, est foncée jusqu'à ce qu'il se lise */
+const sur=()=>'#fff',lisible=c=>{if(!c)return c;let v=rvb(c),h=c;while(1.05/(lum(h)+.05)<3.2){v=v.map(x=>x*.97);h='#'+v.map(x=>Math.round(x).toString(16).padStart(2,'0')).join('')}return h};
+const NUA=[['Rouge','#FE4C45','#E8031A','#B10412','#7E0109'],['Orange','#E36B02','#BA5702','#8E4103','#642B00'],['Jaune','#AF8800','#906F00','#6D5404','#4C3901'],['Vert','#05A441','#018634','#016625','#004718'],['Cyan','#0C9CAE','#047F8F','#07606C','#01434C'],['Bleu','#458BFE','#036AFA','#0050C1','#003689'],['Violet','#9F73FF','#8D46FE','#7603E5','#5201A4'],['Rose','#FE36AD','#DC0091','#A9006E','#77014D'],['Framboise','#FF4671','#E40156','#AF0140','#7D002B']],TON=['vif','soutenu','foncé','profond'];
 /* le nuancier : une colonne par teinte, du clair au profond */
 function nuancier(val,cb){const el=document.createElement('div');el.className='nua';el.innerHTML=`<div class="rds" role="group" aria-label="Couleurs">${TON.map((t,l)=>NUA.map(n=>`<button type="button" class="press" data-c="${n[l+1]}" style="background:${n[l+1]}" aria-label="${n[0]} ${t}"></button>`).join('')).join('')}</div><button type="button" class="btn sm press" data-c=""><i></i>Neutre</button>`;
   const L=$$('[data-c]',el),vue=c=>L.forEach(b=>{const o=b.dataset.c.toLowerCase()===(c||'').toLowerCase();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});vue(val);
   L.forEach((b,i)=>b.onclick=()=>{vue(b.dataset.c);snd.pop();buzz(5);const x=i%9,y=i/9|0;if(b.dataset.c&&!calm())L.forEach((o,k)=>{const d=Math.hypot(k%9-x,(k/9|0)-y);if(k<36&&d<3.2)o.animate([{scale:1},{scale:1+.3/(d+1),offset:.4},{scale:1}],{duration:420,delay:d*45,easing:'ease-out'})});cb(b.dataset.c)});
   el.ouvre=()=>L.forEach((b,i)=>from(b,{transform:'scale(0)'},{delay:60+(i%9)*22+(i/9|0)*34,ease:K.POP}));return el}
-const choisie=k=>B[k]?(B[k].perso?B[k].couleur:teintes[k])||'':'',coul=k=>choisie(k)||'var(--neutre)';
+const choisie=k=>B[k]?lisible((B[k].perso?B[k].couleur:teintes[k])||''):'',coul=k=>choisie(k)||'var(--neutre)';
 const teinte=(el,k)=>{const c=choisie(k);if(c){el.dataset.b='perso';el.style.setProperty('--accent',c);el.style.setProperty('--sur',sur(c))}else{delete el.dataset.b;el.style.removeProperty('--accent');el.style.removeProperty('--sur')}};
 
 const trait=p=>`<svg class="ic fl" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
