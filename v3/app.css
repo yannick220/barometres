@@ -91,8 +91,7 @@
 .txt{position:absolute;left:0;top:0;width:var(--ow,100%);height:var(--oh,100%);padding:max(16px,calc(2.6*var(--u)));display:flex;flex-direction:column;justify-content:center;gap:calc(var(--k,1)*max(9px,calc(1.35*var(--u))))}
 .ver{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-weight:800;font-size:clamp(12.5px,calc(var(--k,1)*1.18*var(--u)),26px)}
 .ver span{display:inline-flex;align-items:center;gap:.45em;border-radius:3em;padding:.5em 1em;background:var(--zi);color:var(--z)}
-/* ton choix garde la couleur de la zone choisie */
-.ver span.c{box-shadow:0 0 0 2.5px var(--zi);margin:2.5px}.ver span.c[data-z=vert]{background:var(--vert);color:#fff}.ver span.c[data-z=jaune]{background:var(--jaune);color:#241703}.ver span.c[data-z=rouge]{background:var(--rouge);color:#fff}
+.ver span.c{background:none;color:var(--zi);box-shadow:inset 0 0 0 2.5px currentColor}
 .ver .ic{width:1.15em;height:1.15em}
 .pan[data-z=jaune] .ver span:not(.c),.zone[data-z=jaune] .ver span:not(.c){color:#FFD66B}
 .txt h2{font-weight:900;font-size:max(15px,calc(var(--k,1)*clamp(21px,calc(2.85*var(--u)),66px)));line-height:1.08;letter-spacing:-.045em}
