@@ -2,7 +2,6 @@
    Tout reste sur l'appareil. Un partage est un lien (ou un fichier) qui contient le baromètre entier. */
 (()=>{
 const {$,$$,esc,clamp,store,snd,buzz,icon,from,gulp,shake,app,stage,calm,Spring}=K,B=window.BARO,J=window.BAROJEU,ZS=J.ZS;
-const PAL=J.PAL;
 const POI='<svg class="ic" style="stroke:none" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="5" r="2.300"/><circle cx="16" cy="5" r="2.300"/><circle cx="8" cy="12" r="2.300"/><circle cx="16" cy="12" r="2.300"/><circle cx="8" cy="19" r="2.300"/><circle cx="16" cy="19" r="2.300"/></g></svg>';
 const POUB='<svg class="ic fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.9 12.500h9.200L17.500 7M10.300 11v5M13.700 11v5"/></svg>';
 const MAX=40,uid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -12,7 +11,7 @@ const url=v=>{try{const u=new URL(v);return/^https?:$/.test(u.protocol)?u.href:'
 function net(d){if(!d||typeof d!=='object'||!Array.isArray(d.cartes))return null;
   const c=d.cartes.slice(0,MAX).map(x=>Array.isArray(x)?[txt(x[0],140),txt(x[1],420),x[2]?1:0]:null).filter(Boolean),n=c.length,z=d.zones||{};
   const v=clamp(parseInt(d.vert)||0,0,n),j=clamp(parseInt(d.jaune)||0,v,n);
-  return{perso:true,nom:txt(d.nom,40),note:txt(d.note,90),tag:txt(d.tag,60),aide:txt(d.aide,120),source:txt(d.source,90),lien:url(d.lien),plain:'baromètre',couleur:PAL.includes(d.couleur)?d.couleur:PAL[0],
+  return{perso:true,nom:txt(d.nom,40),note:txt(d.note,90),tag:txt(d.tag,60),aide:txt(d.aide,120),source:txt(d.source,90),lien:url(d.lien),plain:'baromètre',couleur:J.HEX.test(d.couleur)?d.couleur:'',
     zones:{vert:txt(z.vert,14)||'Respect',jaune:txt(z.jaune,14)||'Vigilance',rouge:txt(z.rouge,14)||'Danger'},vert:v,jaune:j,cartes:c,partage:!!d.partage,recu:!!d.recu,accord:d.accord?txt(d.accord,30):''}}
 const idOk=k=>/^p[a-z0-9_]{3,40}$/.test(k);
 {const s=store.get('persos',{});for(const k in s){const b=idOk(k)&&net(s[k]);if(b)B[k]=b}}
@@ -90,13 +89,13 @@ function editer(k){const b=B[k];J.quitter();const st=stage(),teint=()=>J.teinte(
   const F=[['nom','Nom','Le respectomètre',40],['note','En une ligne','Les relations entre collègues',90],['tag','En haut de chaque carte','Au travail…',60],['source','Source ou auteur','Qui a écrit les phrases ?',90],['lien','Lien vers la source','https://',300],['aide','Numéros d’aide','Besoin d’aide : 3919',120]];
   st.innerHTML=`<main class="atel"><header class="jh"><button class="rnd press" id="ret" aria-label="Retour à l’accueil">${icon('home')}</button><h1></h1><button class="rnd press" id="sup" aria-label="Supprimer ce baromètre">${POUB}</button><button class="rnd press" id="par" aria-label="Garder privé ou partager">${icon('send')}</button><button class="jouer press" id="jou" aria-label="Jouer">${icon('play')}Jouer</button></header>
    <section class="reg"><p><span>Glisse les deux barres pour régler les zones</span><b id="cpt"></b></p><div class="re"></div></section>
-   <div class="cols"><div class="fic"><div data-in>${F.map(([n,l,p,m])=>`<label class="field"><span>${l}</span><input data-f="${n}" maxlength="${m}" placeholder="${p}" value="${esc(b[n])}" ${n==='lien'?'type="url" inputmode="url"':''}></label>`).join('')}</div><span class="lab">Nom des trois zones</span><div class="nz" data-in>${ZS.map(z=>`<input data-z="${z}" maxlength="14" value="${esc(b.zones[z])}" aria-label="Nom de la zone">`).join('')}</div><span class="lab">Couleur</span><div class="pal" data-in>${J.pastilles(b.couleur)}</div></div>
+   <div class="cols"><div class="fic"><div data-in>${F.map(([n,l,p,m])=>`<label class="field"><span>${l}</span><input data-f="${n}" maxlength="${m}" placeholder="${p}" value="${esc(b[n])}" ${n==='lien'?'type="url" inputmode="url"':''}></label>`).join('')}</div><span class="lab">Nom des trois zones</span><div class="nz" data-in>${ZS.map(z=>`<input data-z="${z}" maxlength="14" value="${esc(b.zones[z])}" aria-label="Nom de la zone">`).join('')}</div><span class="lab">Couleur</span><div id="nu" data-in></div></div>
    <div class="lst"><div class="acts"><button class="btn pri press" id="aj">${icon('plus')}Ajouter une phrase</button><button class="btn press" id="gpt">${icon('chat')}Explications avec ChatGPT</button></div><div id="L"></div></div></div></main>`;
   const titre=()=>{$('.jh h1').textContent=b.nom||'Ton baromètre';J.ajuste()};titre();
   let tm;const garde=()=>{clearTimeout(tm);tm=setTimeout(sauver,250)};
   $$('[data-f]').forEach(i=>i.oninput=()=>{b[i.dataset.f]=i.dataset.f==='lien'?url(i.value):txt(i.value,300);if(i.dataset.f==='nom')titre();garde()});
   $$('[data-z]',$('.nz')).forEach(i=>i.oninput=()=>{b.zones[i.dataset.z]=txt(i.value,14)||J.ZN0[i.dataset.z];garde()});
-  $$('.pal button').forEach(p=>p.onclick=()=>{b.couleur=p.dataset.c;teint();$$('.pal button').forEach(x=>{x.classList.toggle('on',x===p);x.setAttribute('aria-pressed',x===p)});snd.pop();garde()});
+  $('#nu').append(J.nuancier(b.couleur,c=>{b.couleur=c;teint();garde()}));
   const haut=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
   /* réglette : deux barres à ressort */
   const re=$('.re');let U=[];
