@@ -62,7 +62,6 @@
  .tuile:has(.coin) .cad{top:66px}.tuile:has(.coin){flex-basis:190px}
  .atel .jouer{width:46px;height:46px;padding:0;justify-content:center;font-size:0;border-radius:50%}.atel .jouer .ic{width:21px;height:21px}#nom{font-size:min(4.7vw,34px);padding:0 .3em}
  .fab{display:block;overflow-y:auto;scrollbar-width:none;margin:0 calc(var(--m)*-1) calc((var(--sb) + var(--m))*-1);padding:0 var(--m) calc(var(--sb) + var(--m))}
- #par{display:none}
  .gau{position:sticky;top:0;z-index:6;padding-bottom:10px;background:linear-gradient(var(--bg) 92%,transparent)}.cmp{height:auto;gap:6px;padding:12px}.cmp .p1{flex:none;height:66px;font-size:19px}.cmp .p2{flex:none;height:64px}.ct{min-height:26px}.prise{height:50px}
  .gau>.btn{height:46px;font-size:14px}
  .rang{display:flex;flex-direction:column}.bz{flex:none}.lb{overflow:visible;min-height:64px}.lt{font-size:15px}
