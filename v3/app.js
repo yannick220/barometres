@@ -25,7 +25,7 @@ const IC={vert:trait('<path d="M20.8 5.6a5.1 5.1 0 0 0-7.2 0L12 7.2l-1.6-1.6a5.1
   jaune:trait('<path d="M10.3 3.5a2 2 0 0 1 3.4 0l8.1 14a2 2 0 0 1-1.7 3H3.9a2 2 0 0 1-1.7-3z"/><path d="M12 9v4.5M12 17.2v.1"/>'),
   rouge:trait('<path d="M8.4 2.5h7.2l5.9 5.9v7.2l-5.9 5.9H8.4l-5.9-5.9V8.4z"/><path d="M12 7v6M12 16.8v.1"/>'),
   oeil:trait('<path d="M2.3 12s3.5-6.5 9.7-6.5 9.7 6.5 9.7 6.5-3.5 6.5-9.7 6.5S2.3 12 2.3 12Z"/><circle cx="12" cy="12" r="3"/>'),
-  plein:trait('<path d="M3.500 17.500a8.500 8.500 0 0 1 17 0"/><path d="M12 17.500 15.500 11"/><path d="M3.500 21h17"/>'),refaire:trait('<path d="M3.5 11a8.7 8.7 0 1 1 2.6 6.3"/><path d="M3.5 4.5V11H10"/>'),ok:trait('<path d="m4.500 12.500 5 5 10-11"/>'),min:trait('<path d="M12 4.500v15M5.500 13l6.500 6.500 6.500-6.500"/>'),max:trait('<path d="M12 19.500v-15M5.500 11 12 4.500 18.500 11"/>'),x0:trait('<path d="m4.5 12.5 5 5 10-11"/>')};
+  plein:trait('<g transform="translate(0 -3)"><path d="M3.500 17.500a8.500 8.500 0 0 1 17 0"/><path d="M12 17.500 15.500 11"/><path d="M3.500 21h17"/></g>'),refaire:trait('<path d="M3.5 11a8.7 8.7 0 1 1 2.6 6.3"/><path d="M3.5 4.5V11H10"/>'),ok:trait('<path d="m4.500 12.500 5 5 10-11"/>'),min:trait('<path d="M12 4.500v15M5.500 13l6.500 6.500 6.500-6.500"/>'),max:trait('<path d="M12 19.500v-15M5.500 11 12 4.500 18.500 11"/>'),x0:trait('<path d="m4.5 12.5 5 5 10-11"/>')};
 const FLE=trait('<path d="M4 12h16M13 5l7 7-7 7"/>');
 /* le cadran : trois arcs et une aiguille */
 const arc=(a,b)=>{const p=t=>{const r=(t-180)*Math.PI/180;return`${(120+94*Math.cos(r)).toFixed(1)} ${(118+94*Math.sin(r)).toFixed(1)}`};return`M${p(a)}A94 94 0 0 1 ${p(b)}`};
@@ -89,7 +89,7 @@ async function rentrer(){if(pris||!S)return;pris=true;const k=S.k,d=S.revue?$('[
   await f.va(tout(),'0px',400,'cubic-bezier(.6,0,.1,1)');accueil(false);const t=$(`.tuile[data-k=${k}]`);t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
   $$('.tuile').forEach(x=>x!==t&&from(x,{transform:'scale(.7)'},{delay:80}));
   await f.va(rect(t),arr(),480,'cubic-bezier(.3,1.2,.4,1)');f.remove();pris=false;$('.go',t).focus({preventScroll:true})}
-K.onBack=()=>{if(!S)return false;S.revue?revue(false):rentrer();return true};
+K.onBack=()=>{if(!S)return false;S.revue==='complet'?revue('oeil'):S.revue?revue(false):rentrer();return true};
 
 /* ---------- Partie ---------- */
 const zoneDe=n=>n<=S.b.vert?'vert':n<=S.b.jaune?'jaune':'rouge';
@@ -101,12 +101,12 @@ function jeu(k){const b=B[k],N=b.cartes.length;clearInterval(vie);ZN=b.zones||ZN
    <section class="plateau"><div class="pioche"><div class="tas"><i class="t2"></i><i class="t1"></i></div></div>
     <div class="zones">${ZS.map((z,i)=>`<button class="zone" data-z="${z}" aria-label="Classer dans ${ZN[z]}"><span class="zt">${IC[z]}<b>${esc(ZN[z])}</b></span></button>`).join('')}</div></section>
    <div class="filtres" role="group" aria-label="Filtrer les cartes jouées"></div>
-   <section class="baro" aria-label="Baromètre"><div class="bl"><span></span><span></span></div><div class="ech">${b.cartes.map((_,i)=>`<i style="--i:${i}" data-n="${i+1}">${i+1}</i>`).join('')}<div class="gou" aria-hidden="true"><i></i></div></div>
+   <section class="baro" aria-label="Baromètre"><div class="bl"><span></span><span></span></div><div class="ech">${b.cartes.map((_,i)=>`<i style="--i:${i}" data-n="${i+1}">${i+1}</i>`).join('')}<div class="gou" aria-hidden="true"></div></div>
     <div class="moi" aria-hidden="true">${b.cartes.map(()=>'<i></i>').join('')}</div>
     <div class="leg" style="grid-template-columns:${b.vert}fr ${b.jaune-b.vert}fr ${N-b.jaune}fr">${ZS.map((z,i)=>`<span><b>${esc(ZN[z])}</b>${b.zones?'':['Profite','Dis stop','Demande de l’aide'][i]}</span>`).join('')}</div></section>
    <section class="pan" aria-label="Explication"></section>
    <footer class="pied"><span>${b.perso?esc(b.aide):b.aide}</span>${b.lien?`<a href="${esc(b.lien)}" target="_blank" rel="noopener noreferrer">Source : ${esc(b.source)}</a>`:b.source?`<span>Source : ${esc(b.source)}</span>`:''}</footer><div class="vh" aria-live="polite"></div></main>`;
-  $('[data-maison]').onclick=rentrer;$('[data-oeil]').onclick=()=>{snd.pop();if(!S.faits.length){shake($('[data-oeil]'));K.toast('Classe d’abord une carte',"card");return}revue(S.revue==='oeil'?false:'oeil')};$('[data-complet]').onclick=()=>{snd.pop();revue(S.revue==='complet'?false:'complet')};
+  $('[data-maison]').onclick=rentrer;$('[data-oeil]').onclick=()=>{snd.pop();revue(S.revue==='oeil'?false:'oeil')};$('[data-complet]').onclick=()=>{snd.pop();revue(S.revue==='complet'?'oeil':'complet')};
   $('[data-refaire]').onclick=recommencer;
   /* zones : largeur et échelle à ressort */
   S.Z=$$('.zone').map((el,i)=>{const z={el,z:ZS[i],f:new Spring(1,x=>el.style.flexGrow=Math.max(.02,x),{k:150,z:.66,eps:.002}),s:new Spring(1,x=>el.style.transform=x===1?'':`scale(${x.toFixed(4)})`,{k:300,z:.42,eps:.001})};el.onclick=()=>S.etat==='face'&&classer(z);return z});
@@ -126,7 +126,7 @@ const enMots=e=>{if(!e||calm())return[];const w=e.textContent.replace(/« /g,'«
 const defile=(L,o={})=>L.forEach((m,i)=>from(m,{transform:`translate(${o.x||0}px,${o.y??26}px) rotate(${o.r??7}deg)`},{delay:(o.d||0)+i*(o.p||34),ease:o.ease||K.POP}));
 const tombe=()=>from($('.tas'),{transform:'translateY(-90vh) rotate(-12deg)'},{delay:60});
 const tas=()=>{const r=S.N-S.i-(S.etat==='rep'?1:0);$('.tas').dataset.n=Math.max(0,Math.min(3,r)-(r<3?1:0))};
-const etiquette=()=>{const[a,b]=$$('.bl span'),n=S.faits.length;if(S.revue){const v=vus().length;a.textContent=S.revue==='complet'?'Touche un repère ou une phrase':v?'Glisse pour revoir une carte':'Aucune carte avec ce filtre';b.textContent=S.revue==='complet'?`${v} repères`:`${v} sur ${n}`}
+const etiquette=()=>{const[a,b]=$$('.bl span'),n=S.faits.length;if(S.revue){const v=vus().length;a.textContent=S.revue==='complet'?'Touche un repère ou une phrase':v?'Glisse pour revoir une carte':n?'Aucune carte avec ce filtre':'Aucune carte jouée';b.textContent=S.revue==='complet'?`${v} repères`:`${v} sur ${n}`}
   else{a.textContent=`${S.N} repères`;b.textContent=n?`${n} carte${n>1?'s':''} classée${n>1?'s':''} sur ${S.N}`:'Tire la première carte'}
   const o=$('[data-oeil]');let p=$('.pip',o);if(n&&!S.revue){if(!p){p=document.createElement('em');p.className='pip';p.style.fontStyle='normal';o.append(p)}if(p.textContent!=n){p.textContent=n;gulp(p,.5)}}else if(p)p.remove()};
 
@@ -200,8 +200,8 @@ const sorte=r=>r.ok?'just':rang[r.choix]<rang[r.ref]?'min':'max',visible=r=>S.fi
 const FL={tous:'Toutes',just:'Justes',min:'Minimisées',max:'Dramatisées'};
 /* dans le baromètre complet, chaque repère est consultable, joué ou non */
 const vus=()=>S.revue==='complet'?(S.tout=S.tout||S.b.cartes.map((_,i)=>({n:i+1,ref:zoneDe(i+1),seul:true}))):S.faits.filter(visible);
-function revue(m){if(m===true)m='oeil';if(S.etat==='vol'||S.revue===m)return;const b=$('.baro'),av=rect(b).y,etait=S.revue,on=!!m;S.revue=m;const Jx=$('.jeu');Jx.classList.toggle('revue',on);Jx.classList.toggle('complet',m==='complet');
-  for(const[q,id,a,z]of[['oeil','[data-oeil]','Revoir les cartes jouées','Revenir à la partie'],['complet','[data-complet]','Voir le baromètre complet','Revenir à la partie']]){const o=$(id),y=m===q;o.classList.toggle('on',y);o.setAttribute('aria-pressed',y);o.setAttribute('aria-label',y?z:a)}
+function revue(m){if(m===true)m='oeil';if(S.etat==='vol'||S.revue===m)return;const b=$('.baro'),av=rect(b).y,etait=S.revue,on=!!m;S.revue=m;const Jx=$('.jeu');Jx.classList.toggle('revue',on);Jx.classList.toggle('complet',m==='complet');ajuste();if(on&&!etait)from($('[data-complet]'),{transform:'scale(0) rotate(-90deg)'},{delay:260,ease:K.POP});
+  for(const[q,id,a,z]of[['oeil','[data-oeil]','Revoir les cartes jouées','Revenir à la partie'],['complet','[data-complet]','Voir le baromètre complet','Revenir à tes résultats']]){const o=$(id),y=m===q;o.classList.toggle('on',y);o.setAttribute('aria-pressed',y);o.setAttribute('aria-label',y?z:a)}
   const J=S.J;from(b,{transform:`translateY(${av-rect(b).y}px)`,opacity:1});
   if(on){S.filtre='tous';J.b.fill(.76);if(m==='oeil'){filtres();$$('.fil').forEach((f,i)=>{from(f,{transform:'translateY(-60px) scale(.7)'},{delay:i*55,ease:K.POP});K.roll($('b',f),S.faits.filter(r=>i===0||sorte(r)===Object.keys(FL)[i]).length,{delay:120+i*55})});cligne()}else gulp($('[data-complet] .ic'),.4);
     peindre(true);if(!calm()&&!etait)J.c.forEach((e,i)=>e.animate([{transform:`translateY(${-innerHeight*.7}px) rotate(${i%2?50:-50}deg) scale(1.3)`},{transform:'translateY(0) scale(1.15,.7)',offset:.62,easing:'ease-out'},{transform:'translateY(-14%) scale(.94,1.08)',offset:.8},{transform:'none'}],{duration:620,delay:i*26,easing:'cubic-bezier(.5,0,.8,.6)',fill:'backwards'}));else if(etait)onde(m==='complet'?1:S.N,1);
@@ -220,7 +220,7 @@ function repos(){const J=S.J,p=$('.pan');$$('.moi i').forEach(e=>e.classList.rem
     $$('.blo',p).forEach(x=>{const d=$('div',x),L=$$('.lig',d),C=droit.matches?1:Math.max(1,Math.min(3,Math.floor(d.clientWidth/larg),Math.ceil(L.length/3))),h=Math.ceil(L.length/C);for(let c=0;c<C;c++){const e=document.createElement('div');e.className='cl';e.append(...L.slice(c*h,c*h+h));d.append(e)}});
     p.style.removeProperty('--e');p.style.setProperty('--k',1);if(!droit.matches){const plein=()=>$$('.blo',p).some(x=>x.scrollHeight>x.clientHeight+1);let k=1,e=2;p.style.setProperty('--e',e+'px');while(k>.62&&plein())p.style.setProperty('--k',(k-=.04).toFixed(2));const max=Math.min(innerWidth/100,innerHeight/56.25)*1.5;while(e<max&&!plein())p.style.setProperty('--e',(e+=1)+'px');if(plein())p.style.setProperty('--e',(e-1)+'px')}
     $$('.lig',p).forEach((l,i)=>{l.onclick=()=>montrer(vus()[l.dataset.n-1]);from(l,{transform:'translateY(50px) scale(.9)'},{delay:160+i*26,ease:K.POP})});$$('.blo',p).forEach((x,i)=>from(x,{transform:'translateY(90px)'},{delay:60+i*80}));return}
-  const v=vus().length;p.innerHTML=`<div class="txt"><h2>${v?(S.faits.length===S.N?`Les ${S.N} situations sont explorées`:'Cartes explorées'):'Aucune carte ici'}</h2><p>${v?'En haut, la référence. Juste dessous, ton classement : la couleur que tu avais choisie, avec une flèche quand elle est à corriger. Touche un repère pour lire la correction.':'Essaie un autre filtre.'}</p></div>`;tient(p,p.offsetHeight);$$('.txt>*',p).forEach((e,i)=>from(e,{transform:'translateY(40px)'},{delay:i*60}))}
+  const v=vus().length;p.innerHTML=`<div class="txt"><h2>${v?(S.faits.length===S.N?`Les ${S.N} situations sont explorées`:'Cartes explorées'):S.faits.length?'Aucune carte ici':'Tu n’as pas encore joué'}</h2><p>${v?'En haut, la référence. Juste dessous, ton classement : la couleur que tu avais choisie, avec une flèche quand elle est à corriger. Touche un repère pour lire la correction.':S.faits.length?'Essaie un autre filtre.':'Tes résultats s’afficheront ici. Pour voir le baromètre déjà rempli, touche le cadran en haut.'}</p></div>`;tient(p,p.offsetHeight);$$('.txt>*',p).forEach((e,i)=>from(e,{transform:'translateY(40px)'},{delay:i*60}))}
 function montrer(r,dir=1){if(S.focus===r)return;S.focus=r;$$('.moi i').forEach((e,i)=>e.classList.toggle('foc',i+1===r.n));S.J.c.forEach((e,i)=>e.classList.toggle('ici',i+1===r.n));$('.pan').classList.remove('tout');$('.pan').style.gridTemplateColumns='';const J=S.J,p=$('.pan');J.cible=r.n;$('.baro').classList.add('vif');J.g.to(1,{k:300,z:.45});J.a.to(1,{k:200,z:.5});J.w.set(2.2);J.att={n:r.n,f:()=>J.w.to(.1,{k:90,z:1})};J.p.to(r.n-.5,{k:210,z:.6});K.note(260+r.n*16,0,.06,'sine',.05);buzz(5);
   p.dataset.z=r.ref;p.innerHTML=texte(r);if(r.seul){p.insertAdjacentHTML('beforeend',`<button class="rev press">${icon('back')}Toutes les phrases</button>`);$('.rev',p).onclick=()=>{snd.pop();repos()}}{const H=enMots($('h2',p));tient(p,p.offsetHeight);$$('.ver>*',p).forEach((e,i)=>from(e,{transform:'translateX(-34px) scale(.6)'},{delay:i*90,ease:K.POP}));defile(H,{x:dir*50,y:0,p:22});from($('.txt p',p),{transform:`translateX(${dir*60}px)`},{delay:90})}$('.vh').textContent=`Repère ${r.n}. ${$('.txt',p).textContent}`}
 function viser(x){const e=$('.ech').getBoundingClientRect(),n=(x-e.left)/e.width*S.N+.5,v=vus();if(!v.length)return;const r=v.reduce((a,b)=>Math.abs(b.n-n)<Math.abs(a.n-n)?b:a);montrer(r,S.focus&&r.n<S.focus.n?-1:1)}

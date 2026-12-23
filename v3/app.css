@@ -111,7 +111,6 @@
 .ech>i[data-c=vert]{background:var(--vert)}.ech>i[data-c=jaune]{background:var(--jaune)}.ech>i[data-c=rouge]{background:var(--rouge)}
 .gou{--t:max(24px,calc(2.5*var(--u)));position:absolute;z-index:1;left:0;bottom:calc(100% + 5px);width:var(--t);height:var(--t);margin-left:calc(var(--t)/-2);transform-origin:50% 125%;pointer-events:none;opacity:0;isolation:isolate}
 .gou:before{content:"";position:absolute;inset:0;background:var(--ink);border-radius:50% 50% 8% 50%;rotate:45deg}
-.ech .gou i{position:absolute;inset:32%;width:auto;height:auto;border-radius:50%;background:var(--bg);animation:none;opacity:1}
 .ech>.ici{color:#fff}.ech>.ici[data-c=jaune]{color:#241703}
 .leg{display:none}
 .pied{display:flex;justify-content:space-between;align-items:center;gap:6px 20px;flex-wrap:wrap;font-size:clamp(11.5px,calc(1.02*var(--u)),22px);font-weight:600;color:var(--mute)}
@@ -205,3 +204,5 @@
 @media(max-aspect-ratio:11/10){.moi i{border-radius:5px;height:24px}.moi .ic{width:86%}}
 @media(max-height:460px) and (min-aspect-ratio:11/10){.moi i{height:17px}.leg{margin-top:4px!important}}
 @media(max-height:460px) and (min-aspect-ratio:11/10){.ecr{height:36px}}
+/* le baromètre complet s'ouvre depuis les résultats, pas pendant la partie */
+.jeu:not(.revue) [data-complet]{display:none}
