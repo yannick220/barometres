@@ -65,3 +65,4 @@
  .atel .jouer{width:46px;height:46px;padding:0;justify-content:center;font-size:0;border-radius:50%}.atel .jouer .ic{width:21px;height:21px}.reg p{font-size:12px}.re u{width:8px;margin-left:-5px;box-shadow:0 0 0 3px var(--card)}
  .re{gap:2px}.re i{border-radius:5px;font-size:9px}
 }
+.avis{display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:28px;background:var(--jaune);color:#241703;font-weight:800;font-size:14.5px;line-height:1.35}.avis .ic{width:26px;height:26px}
