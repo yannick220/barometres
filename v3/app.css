@@ -182,7 +182,7 @@
 .fil span{display:flex;align-items:center;gap:.35em}.fil .ic{width:1.15em;height:1.15em;stroke-width:3.2}
 /* Réglages : une couleur par baromètre */
 .tc .row{min-height:64px;padding:8px 20px 8px 10px}.tc .row .ic{width:19px;height:19px;transition:transform var(--soft-d) var(--soft)}.tc.on .row .ic{transform:rotate(180deg)}
-.pas{width:46px;height:46px;border-radius:50%;flex:none;transition:background-color .2s}
+.sheet .tc .row{color:#fff;transition:background-color .35s,transform var(--pop-d) var(--pop)}.pas{width:48px;height:46px;padding:9px 2px 0 6px;flex:none}.pas .cad{width:100%}
 .pli{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--soft)}.pli>div{overflow:hidden;min-height:0}.tc.on .pli{grid-template-rows:1fr}
 .nua{padding:16px 10px 8px}
 .rds{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(6px,1.6vw,10px);margin-bottom:14px}
