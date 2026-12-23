@@ -9,5 +9,7 @@ Tirer une carte, la lancer dans une zone, voir où elle se place sur le baromèt
 - `publics.json` : baromètres proposés à tout le monde sur l'accueil. Y ajouter le contenu d'un fichier téléchargé depuis l'atelier, avec l'accord des ayants droit
 - `pdf/` : PDF.js, licence Apache 2.0
 
+Couleurs : neutres par défaut, une couleur par baromètre dans les réglages de l'accueil. Le choix reste dans le navigateur.
+
 Clavier : espace pour tirer, 1, 2, 3 pour classer, flèches pour parcourir la consultation.
 Les baromètres créés restent dans le navigateur. Un lien de partage contient le baromètre entier.

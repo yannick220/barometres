@@ -2,7 +2,7 @@
    Tout reste sur l'appareil. Un partage est un lien (ou un fichier) qui contient le baromètre entier. */
 (()=>{
 const {$,$$,esc,clamp,store,snd,buzz,icon,from,gulp,shake,app,stage,calm,Spring}=K,B=window.BARO,J=window.BAROJEU,ZS=J.ZS;
-const PAL=['#0B7A85','#1668D6','#4338CA','#6A45E8','#8A2BA8','#BE2377','#46536B'];
+const PAL=J.PAL;
 const POI='<svg class="ic" style="stroke:none" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="5" r="2.300"/><circle cx="16" cy="5" r="2.300"/><circle cx="8" cy="12" r="2.300"/><circle cx="16" cy="12" r="2.300"/><circle cx="8" cy="19" r="2.300"/><circle cx="16" cy="19" r="2.300"/></g></svg>';
 const POUB='<svg class="ic fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.9 12.500h9.200L17.500 7M10.300 11v5M13.700 11v5"/></svg>';
 const MAX=40,uid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -30,7 +30,7 @@ function nouveau(){snd.pop();K.sheet(`<h2 data-in>Crée ton baromètre</h2><div 
   $('#cp',el).onclick=()=>choisir('application/pdf,.pdf',f=>{s.close();lirePdf(f)});
   $('#cf',el).onclick=()=>choisir('.json,application/json',async f=>{let b=null;try{b=net(JSON.parse(await f.text()))}catch(_){}if(!b||prete(b)){K.toast('Ce fichier n’est pas un baromètre','x');return}s.close();setTimeout(()=>recu(b),300)})}})}
 function choisir(acc,cb){const i=document.createElement('input');i.type='file';i.accept=acc;i.onchange=()=>i.files[0]&&cb(i.files[0]);i.click()}
-function creer(c,o={}){const n=c.length,k=uid();B[k]=net({nom:'',aide:'Urgence : 17 / 112',couleur:PAL[Object.keys(B).length%PAL.length],cartes:c,vert:Math.max(1,Math.round(n*.22)),jaune:Math.max(2,Math.round(n*.7)),...o});sauver();editer(k);return k}
+function creer(c,o={}){const n=c.length,k=uid();B[k]=net({nom:'',aide:'Urgence : 17 / 112',couleur:'',cartes:c,vert:Math.max(1,Math.round(n*.22)),jaune:Math.max(2,Math.round(n*.7)),...o});sauver();editer(k);return k}
 
 /* ---------- Lire un PDF ---------- */
 let pdfjs=null;
@@ -86,11 +86,11 @@ ${cible.map(o=>`${o.i+1}. [${b.zones[zone(b,o.i)]}] ${o.c[0]}`).join('\n')}`;
   pont('Explications avec ChatGPT',`Tu passes par ton propre compte ChatGPT, sans frais en plus. ${vides?`${cible.length} explication${cible.length>1?'s':''} à écrire ; celles que tu as déjà ne changent pas.`:'Elles sont toutes écrites : la réponse les remplacera.'}`,d,t=>{const L=json(t);if(!L)return'';const ok=new Set(cible.map(o=>o.i));let n=0;for(const o of L){const i=parseInt(o&&o.n)-1,e=txt(o&&o.explication,420);if(ok.has(i)&&e){b.cartes[i][1]=e;b.cartes[i][2]=1;n++}}if(!n)return'';fini();return`${n} explication${n>1?'s':''} à relire`})}
 
 /* ---------- L'éditeur ---------- */
-function editer(k){const b=B[k];J.quitter();const st=stage(),teint=()=>{st.dataset.b='perso';st.style.setProperty('--accent',b.couleur)};teint();
+function editer(k){const b=B[k];J.quitter();const st=stage(),teint=()=>J.teinte(st,k);teint();
   const F=[['nom','Nom','Le respectomètre',40],['note','En une ligne','Les relations entre collègues',90],['tag','En haut de chaque carte','Au travail…',60],['source','Source ou auteur','Qui a écrit les phrases ?',90],['lien','Lien vers la source','https://',300],['aide','Numéros d’aide','Besoin d’aide : 3919',120]];
   st.innerHTML=`<main class="atel"><header class="jh"><button class="rnd press" id="ret" aria-label="Retour à l’accueil">${icon('home')}</button><h1></h1><button class="rnd press" id="sup" aria-label="Supprimer ce baromètre">${POUB}</button><button class="rnd press" id="par" aria-label="Garder privé ou partager">${icon('send')}</button><button class="jouer press" id="jou" aria-label="Jouer">${icon('play')}Jouer</button></header>
    <section class="reg"><p><span>Glisse les deux barres pour régler les zones</span><b id="cpt"></b></p><div class="re"></div></section>
-   <div class="cols"><div class="fic"><div data-in>${F.map(([n,l,p,m])=>`<label class="field"><span>${l}</span><input data-f="${n}" maxlength="${m}" placeholder="${p}" value="${esc(b[n])}" ${n==='lien'?'type="url" inputmode="url"':''}></label>`).join('')}</div><span class="lab">Nom des trois zones</span><div class="nz" data-in>${ZS.map(z=>`<input data-z="${z}" maxlength="14" value="${esc(b.zones[z])}" aria-label="Nom de la zone">`).join('')}</div><span class="lab">Couleur</span><div class="pal" data-in>${PAL.map((c,i)=>`<button style="--p:${c}" data-c="${c}" class="${c===b.couleur?'on':''}" aria-label="Couleur ${i+1}" aria-pressed="${c===b.couleur}"></button>`).join('')}</div></div>
+   <div class="cols"><div class="fic"><div data-in>${F.map(([n,l,p,m])=>`<label class="field"><span>${l}</span><input data-f="${n}" maxlength="${m}" placeholder="${p}" value="${esc(b[n])}" ${n==='lien'?'type="url" inputmode="url"':''}></label>`).join('')}</div><span class="lab">Nom des trois zones</span><div class="nz" data-in>${ZS.map(z=>`<input data-z="${z}" maxlength="14" value="${esc(b.zones[z])}" aria-label="Nom de la zone">`).join('')}</div><span class="lab">Couleur</span><div class="pal" data-in>${J.pastilles(b.couleur)}</div></div>
    <div class="lst"><div class="acts"><button class="btn pri press" id="aj">${icon('plus')}Ajouter une phrase</button><button class="btn press" id="gpt">${icon('chat')}Explications avec ChatGPT</button></div><div id="L"></div></div></div></main>`;
   const titre=()=>{$('.jh h1').textContent=b.nom||'Ton baromètre';J.ajuste()};titre();
   let tm;const garde=()=>{clearTimeout(tm);tm=setTimeout(sauver,250)};
@@ -123,7 +123,8 @@ function editer(k){const b=B[k];J.quitter();const st=stage(),teint=()=>{st.datas
   $('#ret').onclick=()=>{snd.pop();clearTimeout(tm);if(!b.nom&&!b.cartes.some(c=>c[0]))delete B[k];sauver();J.accueil()};K.onBack=()=>{const r=$('#ret');if(r){r.click();return true}return J.dos()};
   $('#sup').onclick=()=>{snd.pop();K.confirm('Supprimer ce baromètre ?','Supprimer',()=>{delete B[k];sauver();J.accueil()})};
   $('#par').onclick=()=>partager(b,garde);
-  $('#jou').onclick=()=>{const m=prete(b);if(m){shake($('#jou'));K.toast(m,'pen');return}clearTimeout(tm);sauver();J.lancer(k)};
+  $('#jou').onclick=()=>{const m=prete(b);if(m){shake($('#jou'));K.toast(m,'pen');return}clearTimeout(tm);sauver();const v=b.cartes.filter(c=>!c[1]).length;if(!v||b.sans)return J.lancer(k);
+    snd.pop();K.sheet(`<h2 data-in style="margin-bottom:14px">${v===b.cartes.length?'Pas encore d’explications':`${v} phrase${v>1?'s':''} sans explication`}</h2><p class="aid" data-in>Le jeu marche sans : après chaque carte, on voit seulement la bonne zone. Tu peux les écrire toi-même sous chaque phrase, ou les demander à ChatGPT.</p><div class="stack" data-in><button class="btn pri wide press" id="ec">Les demander à ChatGPT</button><button class="btn wide press" id="qd">Jouer quand même</button></div>`,{init(el,q){$('#ec',el).onclick=()=>{q.close();setTimeout(()=>$('#gpt').click(),calm()?0:320)};$('#qd',el).onclick=()=>{b.sans=true;q.close();setTimeout(()=>J.lancer(k),calm()?0:320)}}})};
   liste();document.fonts.ready.then(()=>$$('#L textarea').forEach(haut));K.enter(st,40);$$('.ph').slice(0,9).forEach((e,i)=>from(e,{transform:'translateY(70px) scale(.95)'},{delay:80+i*50}));$$('.re i').forEach((e,i)=>from(e,{transform:'scaleY(0)'},{delay:100+i*14,ease:K.POP}))}
 
 /* ---------- Privé ou partagé ---------- */
@@ -144,5 +145,5 @@ function recu(b){b.recu=true;b.partage=false;K.sheet(`<h2 data-in style="margin-
 async function recevoir(){const m=/^#b=([\w-]{20,60000})$/.exec(location.hash);if(!m)return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){}
   try{const u=await flux(d64(m[1]),new DecompressionStream('deflate-raw'));if(u.length>2e5)throw 0;const b=net(JSON.parse(new TextDecoder().decode(u)));if(!b||prete(b))throw 0;setTimeout(()=>recu(b),500)}catch(_){K.toast('Ce lien est incomplet','x')}}
 addEventListener('hashchange',recevoir);
-J.dos=K.onBack;window.ATELIER={nouveau,editer,recevoir,creer,phrases,lignes,trier,lirePdf};
+J.dos=K.onBack;window.ATELIER={sauver,nouveau,editer,recevoir,creer,phrases,lignes,trier,lirePdf};
 })();

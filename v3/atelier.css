@@ -35,7 +35,7 @@
 .lab{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:4px 0 8px 20px}
 .pal{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px 6px}
 .pal button{width:46px;height:46px;border-radius:50%;background:var(--p);transition:transform var(--pop-d) var(--pop),box-shadow .2s}
-.pal button.on{box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--p);transform:scale(.86)}
+.pal button.on{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--ink);transform:scale(.86)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding:3px}
 .acts .btn{background:var(--card);height:52px;border-radius:26px;font-size:14.5px;padding:0 19px}.acts .btn.pri{background:var(--ink);color:var(--bg)}.acts .ic{width:19px;height:19px}
 .ph{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;background:var(--card);border-radius:34px;padding:11px;margin-bottom:9px;transition:transform .38s var(--soft)}
