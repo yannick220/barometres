@@ -1,5 +1,5 @@
 /* Réseau d'abord, cache en secours : la page marche sans connexion après une première visite */
-const CACHE='baro-v3-11',F=['./','index.html','core.css','core.js','app.css','app.js','atelier.css','atelier.js','donnees.js','publics.json','manifest.webmanifest','icone-192.png','icone-512.png',...[500,600,700,800,900].map(n=>`fonts/ma-${n}.woff2`)];
+const CACHE='baro-v3-12',F=['./','index.html','core.css','core.js','app.css','app.js','atelier.css','atelier.js','donnees.js','publics.json','manifest.webmanifest','icone-192.png','icone-512.png',...[500,600,700,800,900].map(n=>`fonts/ma-${n}.woff2`)];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('baro-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;e.respondWith(fetch(r).then(x=>{if(x.ok){const c=x.clone();caches.open(CACHE).then(k=>k.put(r,c))}return x}).catch(()=>caches.match(r,{ignoreSearch:true}).then(x=>x||(r.mode==='navigate'?caches.match('index.html'):Response.error()))))});

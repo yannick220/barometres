@@ -106,7 +106,7 @@ const brou={};
 function editer(k){const b=B[k];J.quitter();const st=stage(),teint=()=>J.teinte(st,k),D=brou[k]=brou[k]||['',''];teint();
   st.innerHTML=`<main class="atel"><header class="jh"><button class="rnd press" id="ret" aria-label="Retour à l’accueil">${icon('home')}</button><input id="nom" maxlength="40" placeholder="Nom du baromètre" aria-label="Nom du baromètre" value="${esc(b.nom)}"><button class="rnd press" id="det" aria-label="Couleur, source et autres détails">${icon('tune')}</button><button class="jouer press" id="jou" aria-label="Jouer">${icon('play')}Jouer</button></header>
    <div class="fab"><div class="gau"><section class="cmp"><div class="ct"><b></b><button class="press" id="fini">Terminé</button></div><textarea class="p1" maxlength="140" aria-label="Phrase" placeholder="Écris une situation"></textarea><textarea class="p2" maxlength="420" aria-label="Explication" placeholder="L’explication, montrée après le classement (facultatif)"></textarea><button class="prise" aria-label="Glisser la carte à sa place">${POI}<span></span></button></section></div>
-   <div class="rang">${ZS.map(z=>`<section class="bz" data-z="${z}"><button class="bt press big"><b></b><i>${icon('plus')}</i></button><div class="lb"></div></section>`).join('')}</div></div></main>`;
+   <div class="rang">${ZS.map(z=>`<section class="bz" data-z="${z}"><button class="bt press big"><b></b></button><div class="lb"></div></section>`).join('')}</div></div></main>`;
   let ed=-1,tm;const garde=()=>{clearTimeout(tm);tm=setTimeout(sauver,250)};
   const p1=$('.p1'),p2=$('.p2'),cmp=$('.cmp'),prise=$('.prise'),R=()=>$$('.lg').filter(e=>!e.classList.contains('parti')),base=z=>z==='vert'?0:z==='jaune'?b.vert:b.jaune;
   const ote=i=>{const c=b.cartes.splice(i,1)[0];if(i<b.vert)b.vert--;if(i<b.jaune)b.jaune--;return c},met=(c,z,n)=>{const i=base(z)+n;b.cartes.splice(i,0,c);if(z==='vert')b.vert++;if(z!=='rouge')b.jaune++;return i};
@@ -140,7 +140,7 @@ function editer(k){const b=B[k];J.quitter();const st=stage(),teint=()=>J.teinte(
       [X,Y,Q].forEach(s=>s.set(s.x));const T=G.style.transform;if(calm())return bout();G.animate([{transform:T},{transform:`translate3d(${q.left-A.left+(c?0:q.width/2-G.offsetWidth/2)}px,${q.top-A.top+(c?0:q.height/2)}px,0)`,opacity:c?1:0}],{duration:c?170:260,easing:'cubic-bezier(.3,.8,.4,1)',fill:'forwards'}).onfinish=bout};
     const up=e=>e.pointerId===id&&fin(true),an=e=>e.pointerId===id&&fin(false);addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',an)}
   cmp.addEventListener('pointerdown',v=>{if(v.button||v.target.closest('textarea,#fini'))return;if(v.pointerType==='touch'&&!v.target.closest('.prise'))return;porte(v,{i:ed,src:cmp})});
-  prise.onclick=()=>{if(cmp._d)return;if(pret()){$$('.bt').forEach((e,i)=>setTimeout(()=>gulp(e,.16),i*80));K.toast('Glisse-la, ou touche une zone','pen')}};
+  prise.onclick=()=>{if(cmp._d)return;if(pret()){$$('.bt').forEach((e,i)=>setTimeout(()=>gulp(e,.16),i*80));K.toast('Glisse-la dans une zone','pen')}};
   $$('.bt').forEach(t=>t.onclick=()=>{if(!pret())return;const z=t.closest('.bz').dataset.z,o={i:ed};let n=(z==='vert'?b.vert:z==='jaune'?b.jaune:b.cartes.length)-base(z);if(ed>=0&&zone(b,ed)===z)n--;pose(z,n,o)});
   p1.oninput=()=>{const v=p1.value.replace(/\n/g,' ');if(ed<0)D[0]=v;else if(txt(v,140)){b.cartes[ed][0]=txt(v,140);const e=$$('.lg')[ed];$('span',e).textContent=b.cartes[ed][0];garde()}};
   p2.oninput=()=>{if(ed<0)D[1]=p2.value;else{b.cartes[ed][1]=txt(p2.value,420);garde()}};
