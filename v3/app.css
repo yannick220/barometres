@@ -34,7 +34,7 @@
 .hh h1{font-weight:900;font-size:clamp(38px,calc(7.4*var(--u)),170px);letter-spacing:-.065em;line-height:1;display:flex;gap:.2em}
 .hh h1 span{display:flex}.hh h1 i{font-style:normal;display:block;will-change:transform}
 .tls{display:flex;gap:max(8px,calc(.8*var(--u)));align-self:start}
-.tuiles{flex:1;min-height:0;display:flex;gap:var(--g)}
+.tuiles{flex:0 1 auto;height:61vh;min-height:0;margin:auto 0;display:flex;gap:var(--g)}
 .tuile{container-type:inline-size;position:relative;flex:1 1 0;min-width:0;display:flex;background:var(--c);color:var(--sur);border-radius:calc(var(--ra)*1.25);overflow:hidden;transition:flex-grow .75s var(--soft),background-color .45s;will-change:transform}
 .tuile .go{position:absolute;inset:0;width:100%;border-radius:inherit}
 .tuile .go:focus-visible{outline:5px solid currentColor;outline-offset:-12px}
@@ -137,8 +137,8 @@
   :root{--u:max(1.05vw,8px);--ra:36px;--g:9px}
   .home{overflow-y:auto;gap:18px}
   .hh{grid-template-columns:1fr auto;gap:14px}.hh h1{font-size:min(13vw,96px)}
-  .tuiles{flex-direction:column;flex:1 0 auto}
-  .tuile{flex:1 0 158px}
+  .tuiles{flex-direction:column;flex:none;height:auto;margin:0}
+  .tuile{flex:0 0 clamp(158px,17vh,260px)}
   .tuile .cad{left:auto;right:16px;top:18px;width:23%;translate:none}
   .bas{right:20px;bottom:18px}.bas b{font-size:clamp(22px,6.5cqw,54px)}.bas small{min-height:0;max-width:64%}
   .hh{position:relative}.hh h1{grid-column:1/-1;flex-direction:column;gap:0;line-height:.92}.tls{position:absolute;right:0;top:0}

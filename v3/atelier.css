@@ -10,7 +10,7 @@
 .coin em{font-style:normal;font-weight:800;font-size:clamp(11.5px,calc(1*var(--u)),20px);background:color-mix(in srgb,currentColor 20%,transparent);border-radius:2em;padding:.5em .95em}
 .coin .rnd{pointer-events:auto;background:#fff;color:#1B1336;width:max(44px,calc(3.7*var(--u)));height:max(44px,calc(3.7*var(--u)))}
 .defile .tuile .cad{top:17%}
-@media(min-aspect-ratio:11/10){.defile{overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--m)*-1);padding:0 var(--m);scroll-snap-type:x proximity}.defile .tuile{flex:1 0 calc(23*var(--u));scroll-snap-align:center}.defile .tuile:hover{flex-grow:1}}
+@media(min-aspect-ratio:11/10){.defile{overflow-x:auto;scrollbar-width:none;margin:auto calc(var(--m)*-1);padding:0 var(--m);scroll-snap-type:x proximity}.defile .tuile{flex:1 0 calc(23*var(--u));scroll-snap-align:center}.defile .tuile:hover{flex-grow:1}}
 
 .atel{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:var(--g);padding:calc(var(--st) + var(--m)) var(--m) 0}
 .atel .jh h1{font-size:clamp(20px,calc(2.5*var(--u)),52px)}
@@ -66,3 +66,6 @@
  .re{gap:2px}.re i{border-radius:5px;font-size:9px}
 }
 .avis{display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:28px;background:var(--jaune);color:#241703;font-weight:800;font-size:14.5px;line-height:1.35}.avis .ic{width:26px;height:26px}
+.sheet a.btn{text-decoration:none;color:inherit}.sheet a.btn.pri{color:var(--bg)}.sheet .chip.on{color:var(--bg)}
+.pts{display:flex;gap:7px;margin-bottom:18px}.pts i{height:9px;width:9px;border-radius:9px;background:var(--off);transition:width .5s var(--soft),background-color .3s}.pts .ici{width:38px;background:var(--ink)}.pts .fait{background:var(--ink)}
+#q h2{margin-bottom:18px}#q{overflow:clip;overflow-clip-margin:24px}

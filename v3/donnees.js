@@ -1,5 +1,5 @@
-/* Adresse qui reçoit les propositions de baromètres. Vide : le bouton « Proposer » reste caché. */
-window.CONTACT='';
+/* Adresse qui reçoit les messages et les propositions de baromètres. Vide : les deux boutons disparaissent. */
+window.CONTACT='ydevin17@gmail.com';
 /* Contenus repris tels quels des versions précédentes. vert et jaune : numéro de la dernière carte de la zone.
    Les explications sont des créations pédagogiques, pas des citations des supports. */
 window.BARO={
