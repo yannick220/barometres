@@ -4,7 +4,7 @@ Tirer une carte, la lancer dans une zone, voir où elle se place sur le baromèt
 
 - `core.css`, `core.js` : moteur commun avec alca et itok (ressorts, panneaux, thèmes, sons)
 - `app.css`, `app.js` : accueil, jeu, consultation
-- `atelier.css`, `atelier.js` : créer un baromètre, lire un PDF, demander les explications à ChatGPT, proposer un baromètre, contact
+- `atelier.css`, `atelier.js` : créer un baromètre, demander les explications à ChatGPT, proposer un baromètre, contact
 - `donnees.js` : les trois baromètres de référence
 - `publics.json` : baromètres proposés à tout le monde sur l'accueil. À compléter après accord des ayants droit
 - `pdf/` : PDF.js, licence Apache 2.0
@@ -12,4 +12,5 @@ Tirer une carte, la lancer dans une zone, voir où elle se place sur le baromèt
 Couleurs : neutres par défaut, une couleur au choix dans tout le spectre par baromètre dans les réglages de l'accueil. Le choix reste dans le navigateur.
 
 Clavier : espace pour tirer, 1, 2, 3 pour classer, flèches pour parcourir la consultation.
-Les baromètres créés restent dans le navigateur. L'adresse de contact est en haut de `donnees.js`.
+Les baromètres créés restent dans le navigateur. L'adresse de contact est en haut de `donnees.js`. « Écris-nous » passe par FormSubmit : le premier message déclenche un e-mail d'activation à valider une fois.
+La lecture de PDF (`lirePdf`, dossier `pdf/`) n'a plus de bouton ; elle sert à préparer les propositions reçues.

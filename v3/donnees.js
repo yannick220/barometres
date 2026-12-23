@@ -1,5 +1,7 @@
 /* Adresse qui reçoit les messages et les propositions de baromètres. Vide : les deux boutons disparaissent. */
 window.CONTACT='ydevin17@gmail.com';
+/* Code fourni par FormSubmit après activation : il remplace l'adresse dans les envois. */
+window.CONTACT_ALIAS='';
 /* Contenus repris tels quels des versions précédentes. vert et jaune : numéro de la dernière carte de la zone.
    Les explications sont des créations pédagogiques, pas des citations des supports. */
 window.BARO={

@@ -44,7 +44,10 @@
 .bas small{font-size:clamp(13px,calc(1.26*var(--u)),27px);line-height:1.35;margin-top:.5em;min-height:2.7em;font-weight:600;text-wrap:balance}
 .bas a,.bas span{position:relative;z-index:2;color:inherit;font-size:clamp(11.5px,calc(.95*var(--u)),20px);font-weight:700;text-underline-offset:3px;line-height:1.25;margin-top:max(8px,calc(1.1*var(--u)))}.bas span{pointer-events:none}
 @media(hover:hover){.tuile:hover,.tuile:focus-within{flex-grow:1.34}.tuile:hover .cad{transform:scale(1.1)}}
-.hf{display:flex;justify-content:space-between;gap:16px;font-size:clamp(11.5px,calc(.95*var(--u)),20px);font-weight:700;color:var(--mute)}
+.hf{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;font-size:clamp(11.5px,calc(.95*var(--u)),20px);font-weight:700;color:var(--mute)}
+
+.hf>:last-child{text-align:right}
+.ecr{height:clamp(46px,calc(4.2*var(--u)),72px);padding:0 1.4em;border-radius:3em;background:var(--card);color:var(--ink);font-weight:800;font-size:clamp(14px,calc(1.25*var(--u)),24px);display:flex;align-items:center;gap:.6em}.ecr .ic{width:1.45em;height:1.45em}
 
 /* Vol de couleur entre l'accueil et la pioche */
 .flot{position:absolute;z-index:200;overflow:hidden;background:var(--c);color:var(--sur);will-change:left,top,width,height;container-type:size;display:grid;place-items:center}
@@ -141,7 +144,7 @@
   .tuile .cad{left:auto;right:16px;top:18px;width:23%;translate:none}
   .bas{right:20px;bottom:18px}.bas b{font-size:clamp(22px,6.5cqw,54px)}.bas small{min-height:0;max-width:64%}
   .hh{position:relative}.hh h1{grid-column:1/-1;flex-direction:column;gap:0;line-height:.92}.tls{position:absolute;right:0;top:0}
-  .hf{display:none}
+  .hf{display:flex;justify-content:center}.hf span{display:none}
   .plateau{flex-direction:column;gap:12px}
   .pioche{flex:1 1 0;transition:flex .6s var(--soft)}.tas>.t1{transform:translateY(7px) rotate(1.5deg)}.tas>.t2{transform:translateY(13px) rotate(-1.4deg)}
   .zones{flex:0 0 240px;flex-direction:column;transition:flex .6s var(--soft)}
@@ -181,12 +184,11 @@
 .tc .row{min-height:64px;padding:8px 20px 8px 10px}.tc .row .ic{width:19px;height:19px;transition:transform var(--soft-d) var(--soft)}.tc.on .row .ic{transform:rotate(180deg)}
 .pas{width:46px;height:46px;border-radius:50%;flex:none;transition:background-color .2s}
 .pli{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--soft)}.pli>div{overflow:hidden;min-height:0}.tc.on .pli{grid-template-rows:1fr}
-.nua{display:flex;gap:12px;align-items:center;padding:14px 16px}
-.spe{position:relative;flex:1;min-width:0;height:104px;border-radius:26px;touch-action:none;cursor:crosshair}
-.spe:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.spe canvas{width:100%;height:100%;display:block;border-radius:26px}
-.spe u{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 6px #17181C;transition:scale .3s var(--pop),opacity .2s;pointer-events:none}.spe u.pris{scale:1.45}.neu .spe u{opacity:0;scale:.3}
-.nua .btn.on{background:var(--ink);color:var(--bg)}
+.nua{padding:16px 10px 8px}
+.rds{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(6px,1.6vw,10px);margin-bottom:14px}
+.rds button{aspect-ratio:1;width:100%;border-radius:50%;position:relative}
+.rds button:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--ink);opacity:0;scale:.6;transition:scale .4s var(--pop),opacity .2s}.rds .on:after{opacity:1;scale:1}
+.nua .btn i{width:22px;height:22px;border-radius:50%;background:var(--neutre);box-shadow:0 0 0 2px var(--mute)}.nua .btn.on{background:var(--ink);color:var(--bg)}
 /* Baromètre complet : toutes les phrases, sous leur zone */
 .complet{grid-template-rows:auto auto minmax(0,1fr) auto}.complet .filtres,.complet .moi,.complet .leg{display:none!important}
 .revue .pan.tout{display:grid;gap:var(--g);background:none;border-radius:0;overflow:visible}
@@ -202,3 +204,4 @@
 @media(max-aspect-ratio:11/10){.revue .pan.tout{display:flex;flex-direction:column;overflow-y:auto;border-radius:var(--ra);scrollbar-width:none}.pan.tout .blo{flex:none;padding:16px 10px}.blo>div{display:block}.lig{width:100%;font-size:15px;padding:10px 8px}.blo h2{font-size:22px;margin-bottom:6px}.jh{gap:6px}}
 @media(max-aspect-ratio:11/10){.moi i{border-radius:5px;height:24px}.moi .ic{width:86%}}
 @media(max-height:460px) and (min-aspect-ratio:11/10){.moi i{height:17px}.leg{margin-top:4px!important}}
+@media(max-height:460px) and (min-aspect-ratio:11/10){.ecr{height:36px}}
