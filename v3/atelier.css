@@ -45,6 +45,8 @@
 .nz input:nth-child(1){background:var(--vert);color:#fff}.nz input:nth-child(2){background:var(--jaune);color:#241703}.nz input:nth-child(3){background:var(--rouge);color:#fff}
 .nz input:focus-visible{outline:4px solid var(--ink)}
 .lab{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:4px 0 8px 20px}
+@media(min-aspect-ratio:11/10){#ex2{display:none}}
+#ex2{margin-bottom:10px}
 #nu .nua{padding:4px 6px 18px;max-width:430px}#nu .btn.on{background:var(--ink);color:var(--bg)}
 .choix{display:flex;flex-direction:column;gap:10px}
 .choix .row .dot .ic{width:24px;height:24px}
@@ -61,6 +63,7 @@
  .plus{flex:0 0 84px;flex-direction:row}.plus b{max-width:none;font-size:19px}
  .tuile:has(.coin) .cad{top:66px}.tuile:has(.coin){flex-basis:190px}
  .atel .jouer{width:46px;height:46px;padding:0;justify-content:center;font-size:0;border-radius:50%}.atel .jouer .ic{width:21px;height:21px}#nom{font-size:min(4.7vw,34px);padding:0 .3em}
+ #exp{display:none}
  .fab{display:block;overflow-y:auto;scrollbar-width:none;margin:0 calc(var(--m)*-1) calc((var(--sb) + var(--m))*-1);padding:0 var(--m) calc(var(--sb) + var(--m))}
  .gau{position:sticky;top:0;z-index:6;padding-bottom:10px;background:linear-gradient(var(--bg) 92%,transparent)}.cmp{height:auto;gap:6px;padding:12px}.cmp .p1{flex:none;height:66px;font-size:19px}.cmp .p2{flex:none;height:64px}.ct{min-height:26px}.prise{height:50px}
  .gau>.btn{height:46px;font-size:14px}
