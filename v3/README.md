@@ -12,7 +12,7 @@ Tirer une carte, la lancer dans une zone, voir où elle se place sur le baromèt
 Couleurs : neutres par défaut, une couleur au choix dans tout le spectre par baromètre dans les réglages de l'accueil. Le choix reste dans le navigateur.
 
 Clavier : espace pour tirer, 1, 2, 3 pour classer, flèches pour parcourir la consultation.
-Les baromètres créés restent dans le navigateur. L'adresse de contact est en haut de `donnees.js`. « Écris-nous » passe par FormSubmit : le premier message déclenche un e-mail d'activation à valider une fois.
+Les baromètres créés restent dans le navigateur. L'adresse de contact est en haut de `donnees.js`. « Écris-nous » et « Rendre public » ouvrent un e-mail déjà rempli dans la messagerie de la personne : aucun service d'envoi, rien à activer.
 La lecture de PDF (`lirePdf`, dossier `pdf/`) n'a plus de bouton ; elle sert à préparer les propositions reçues.
 
 À chaque publication : augmenter `CACHE` dans `sw.js` et `?v=` dans `index.html`, sinon les navigateurs peuvent garder l’ancienne version.
