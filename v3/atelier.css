@@ -72,3 +72,6 @@
 .avis{display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:28px;background:var(--jaune);color:#241703;font-weight:800;font-size:14.5px;line-height:1.35}.avis .ic{width:26px;height:26px}
 .sheet a.btn{text-decoration:none;color:inherit}.sheet a.btn.pri{color:var(--bg)}.sheet .chip.on{color:var(--bg)}
 @media(max-height:460px) and (min-aspect-ratio:11/10){.cmp{height:auto;flex:1;padding:8px 10px;gap:4px}.ct{display:none}.ed .ct{display:flex;min-height:28px}.cmp .p1{min-height:40px;font-size:15px}.cmp .p2{min-height:34px;font-size:13px}.prise{height:40px}.gau>.btn{height:38px;font-size:12.5px}.bt{min-height:36px}.lt{font-size:12px;padding:8px 0 8px 10px;gap:6px}.lg .eff{width:22px}.lg .poi{width:22px}}
+
+#qs{margin-bottom:4px}.etp span{line-height:1.4;padding-top:5px}
+.acc{justify-content:space-between}
